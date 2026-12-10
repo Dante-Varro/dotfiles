@@ -1,0 +1,3 @@
+picom &
+dwmblocks &
+exec dwm
