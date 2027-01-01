@@ -1,0 +1,11 @@
+#!/bin/sh
+
+printf "Beginning upgrade.\n"
+if sudo xbps-install -Su; then
+	printf "\nUpgrade complete.\n"
+else
+	printf "\nUpgrade failed. Read the output above.\n"
+fi
+pkill -RTMIN+8 "${STATUSBAR:-dwmblocks}"
+printf "Press <Enter> to exit window.\n"
+read -r _

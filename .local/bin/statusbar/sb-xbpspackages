@@ -1,0 +1,16 @@
+#!/bin/sh
+
+# Displays number of upgradeable packages (Void Linux / xbps).
+
+updates() { xbps-install -Mun 2>/dev/null | awk '$2 == "update" {print $1}'; }
+
+case $BLOCK_BUTTON in
+	1) setsid -f "$TERMINAL" -e sb-popupgrade ;;
+	2) list=$(updates); notify-send "📦 Updates" "${list:-None found}" ;;
+	3) notify-send "🎁 Upgrade module" "📦: number of upgradable packages
+- Left click to upgrade packages
+- Middle click to show upgradable packages" ;;
+	6) setsid -f "$TERMINAL" -e "$EDITOR" "$0" ;;
+esac
+
+updates | wc -l | sed "s/^/📦/;s/^📦0$//"
