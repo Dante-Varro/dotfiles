@@ -1,5 +1,6 @@
 #!/bin/sh
-export PATH="$HOME/.local/bin/statusbar:$PATH"
+
+pipewire &
 dwmblocks &
 picom &
 exec dwm
